@@ -1,1 +1,494 @@
-dfew
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İyi Ki Doğdun Neslihan! ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #020807;
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* ARKA PLAN */
+.night {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 100%, #153b24 0%, transparent 65%),
+        radial-gradient(ellipse at 50% 0%, #101b25 0%, #020807 75%);
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 40% 60%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 70%, #fff, transparent),
+        radial-gradient(2px 2px at 15% 80%, #fff, transparent);
+    background-size: 250px 250px;
+    opacity: .6;
+    z-index: -1;
+}
+
+/* ÇİÇEK ALANI */
+.flowers {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 700px);
+    height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(20px, 8vw, 75px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease;
+}
+
+.flowers.grown {
+    opacity: 1;
+    visibility: visible;
+}
+
+.flower {
+    position: relative;
+    width: 100px;
+    height: 65vh;
+    max-height: 520px;
+    transform: scaleY(0);
+    transform-origin: bottom;
+}
+
+.grown .flower {
+    animation: growFlower 3s ease-out forwards,
+               sway 4s ease-in-out 3s infinite;
+}
+
+.flower:nth-child(1) {
+    animation-delay: 0s, 3s;
+}
+
+.flower:nth-child(2) {
+    animation-delay: .4s, 3.4s;
+}
+
+.flower:nth-child(3) {
+    animation-delay: .8s, 3.8s;
+}
+
+@keyframes growFlower {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes sway {
+    0%, 100% { rotate: 0deg; }
+    50% { rotate: 3deg; }
+}
+
+/* ÇİÇEK SAPLARI */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 8px;
+    height: 65%;
+    transform: translateX(-50%);
+    background: linear-gradient(to right, #14532d, #39a85b, #14532d);
+    border-radius: 10px;
+}
+
+/* GÖVDE YAPRAKLARI */
+.stem::before,
+.stem::after {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 90px;
+    background: linear-gradient(135deg, #39a85b, #14532d);
+    border-radius: 100% 0 100% 0;
+}
+
+.stem::before {
+    left: -40px;
+    top: 45%;
+    transform: rotate(-35deg);
+}
+
+.stem::after {
+    right: -40px;
+    top: 65%;
+    transform: rotate(135deg);
+}
+
+/* KIRMIZI ÇİÇEKLER */
+.head {
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 100px;
+}
+
+.petal {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 43px;
+    height: 78px;
+    background: linear-gradient(135deg, #ff8585, #e00032 75%);
+    border-radius: 50% 50% 45% 45%;
+    transform-origin: bottom center;
+    box-shadow: inset 0 0 12px rgba(255,255,255,.2);
+}
+
+.petal:nth-child(1) {
+    transform: translateX(-50%) rotate(-35deg);
+}
+
+.petal:nth-child(2) {
+    transform: translateX(-50%) rotate(35deg);
+}
+
+.petal:nth-child(3) {
+    transform: translateX(-50%);
+    height: 90px;
+    background: linear-gradient(to top, #bd002b, #ff7777);
+}
+
+.center {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: #ffda44;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px #ffcf33;
+}
+
+/* ÇİÇEK IŞIKLARI */
+.light {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #fff3a0;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #fff3a0;
+    animation: sparkle 2s infinite alternate;
+}
+
+.light:nth-child(1) { left: 15%; top: 35%; }
+.light:nth-child(2) { left: 80%; top: 45%; animation-delay: .5s; }
+.light:nth-child(3) { left: 40%; top: 65%; animation-delay: 1s; }
+.light:nth-child(4) { left: 70%; top: 20%; animation-delay: 1.5s; }
+
+@keyframes sparkle {
+    from { opacity: .1; transform: scale(.5); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* SULAMA BUTONU */
+.sula-btn {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 16px 27px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #a7ffee, #6bf0ff);
+    color: #003b40;
+    font-size: clamp(15px, 4vw, 19px);
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px #6bf0ff;
+    z-index: 20;
+    transition: .5s;
+}
+
+.sula-btn:hover {
+    box-shadow: 0 0 40px #6bf0ff;
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.sula-btn.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* YAĞMUR */
+.drop {
+    position: fixed;
+    top: -30px;
+    width: 3px;
+    height: 25px;
+    background: linear-gradient(transparent, #6bf0ff);
+    border-radius: 50%;
+    animation: rain 1s linear forwards;
+    z-index: 15;
+    pointer-events: none;
+}
+
+@keyframes rain {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* MEKTUP */
+.mektup-kutusu {
+    position: fixed;
+    top: 4%;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    width: min(92vw, 560px);
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: clamp(15px, 4vw, 25px);
+    background: rgba(0, 0, 0, .78);
+    border: 1px solid rgba(255, 107, 107, .4);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    transition: 1s;
+    box-shadow: 0 0 30px rgba(255, 107, 107, .15);
+}
+
+.mektup-kutusu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.mektup-kutusu h1 {
+    color: #ff6b6b;
+    font-size: clamp(21px, 5vw, 29px);
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px #ff6b6b;
+}
+
+.mektup-kutusu p {
+    color: white;
+    font-size: clamp(14px, 3.5vw, 17px);
+    line-height: 1.65;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.gizle-goster-btn {
+    margin-top: 16px;
+    padding: 9px 20px;
+    border: 1px solid #ff6b6b;
+    border-radius: 30px;
+    color: white;
+    background: rgba(255, 107, 107, .3);
+    cursor: pointer;
+}
+
+.mesaj-gizle h1,
+.mesaj-gizle p {
+    display: none;
+}
+
+.mesaj-gizle {
+    padding: 10px;
+}
+
+@media (max-width: 600px) {
+    .flowers {
+        height: 60vh;
+        gap: 5px;
+    }
+
+    .flower {
+        width: 85px;
+        height: 55vh;
+    }
+
+    .head {
+        transform: translateX(-50%) scale(.8);
+    }
+
+    .mektup-kutusu {
+        max-height: 72vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="night"></div>
+<div class="stars"></div>
+
+<audio
+    id="dogumGunuSarkisi"
+    src="https://raw.githubusercontent.com/scripter-house/iyiki-dogudun-neslihanim/56bfd604b032a750ad9edbc12a75eaf65942d337/Cem%20Adrian%20-%20Mutlu%20Y%C4%B1llar.mp3"
+    preload="auto"
+    loop>
+</audio>
+
+<button class="sula-btn" id="sulaBtn" onclick="cicekleriBuyut()">
+    Biraz sular mısın burayı :))
+</button>
+
+<div class="flowers" id="flowers">
+
+    <div class="flower">
+        <div class="stem"></div>
+        <div class="head">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <div class="flower">
+        <div class="stem"></div>
+        <div class="head">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <div class="flower">
+        <div class="stem"></div>
+        <div class="head">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+    </div>
+
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+
+</div>
+
+<div class="mektup-kutusu" id="mektupKutusu">
+
+    <h1>İyi Ki Doğdun Neslihan! ❤️</h1>
+
+    <p id="mektupMetni">İyi ki doğdun benim güzel kızım! 🥹🤍🫶🏻
+
+İyi ki bu hayata gelmişsin, iyi ki yollarımız kesişmiş, iyi ki benim hayatıma girmişsin prensesim. Seninle geçirdiğim her an benim için çok değerli. Bazen tartışsak, kavga etsek, birbirimize kırılsak bile sana olan sevgimden hiçbir şey eksilmiyor.
+
+Ben her yeni güne seninle başlamayı, her gece seninle konuşmayı ve gelecekte seninle yaşayacağımız güzel günleri hayal etmeyi çok seviyorum. 🥹🫶🏻🤍🐣
+
+Belki sana olan sevgimi kelimelerle tam olarak anlatamam ama her gün sana hissettirmek, seni mutlu etmek ve yüzünü güldürmek istiyorum. Hayatımda olduğun için kendimi çok şanslı hissediyorum. İnşallah yeni yaşında bütün dileklerin gerçek olur, hep mutlu olursun ve ben de o mutluluğunun bir parçası olurum.
+
+Birlikte daha nice doğum günlerini kutlayalım, nice senelerimiz olsun aşkım. Seni çok seviyorum. İyi ki doğdun benim güzelim, iyi ki varsın, iyi ki benimlesin. 🥹🫶🏻🤍💕🐣🌹🥰</p>
+
+    <button class="gizle-goster-btn" id="gizleBtn" onclick="mesajToggla()">
+        Mesajı Gizle
+    </button>
+
+</div>
+
+<script>
+let sulamaBaslatildi = false;
+
+function cicekleriBuyut() {
+
+    if (sulamaBaslatildi) return;
+    sulamaBaslatildi = true;
+
+    const sarki = document.getElementById("dogumGunuSarkisi");
+    const buton = document.getElementById("sulaBtn");
+    const flowers = document.getElementById("flowers");
+
+    // Şarkıyı 35. saniyeden başlat.
+    const sarkiyiBaslat = () => {
+        sarki.currentTime = 35;
+        sarki.play().catch(error => {
+            console.log("Şarkı başlatılamadı:", error);
+        });
+    };
+
+    if (sarki.readyState >= 1) {
+        sarkiyiBaslat();
+    } else {
+        sarki.addEventListener("loadedmetadata", sarkiyiBaslat, {
+            once: true
+        });
+        sarki.load();
+    }
+
+    // Sulama butonunu gizle.
+    buton.classList.add("hidden");
+
+    // Yağmur efekti.
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+            const drop = document.createElement("div");
+            drop.className = "drop";
+            drop.style.left = Math.random() * 100 + "vw";
+            drop.style.animationDelay = Math.random() * .4 + "s";
+
+            document.body.appendChild(drop);
+
+            setTimeout(() => drop.remove(), 1500);
+        }, i * 35);
+    }
+
+    // Çiçekleri yalnızca şimdi görünür yap ve büyüt.
+    setTimeout(() => {
+        flowers.classList.add("grown");
+    }, 500);
+
+    // Mektubu göster.
+    setTimeout(() => {
+        document.getElementById("mektupKutusu").classList.add("show");
+    }, 3000);
+}
+
+function mesajToggla() {
+
+    const kutu = document.getElementById("mektupKutusu");
+    const buton = document.getElementById("gizleBtn");
+
+    kutu.classList.toggle("mesaj-gizle");
+
+    if (kutu.classList.contains("mesaj-gizle")) {
+        buton.textContent = "Mesajı Göster ❤️";
+    } else {
+        buton.textContent = "Mesajı Gizle";
+    }
+}
+</script>
+
+</body>
+</html>
